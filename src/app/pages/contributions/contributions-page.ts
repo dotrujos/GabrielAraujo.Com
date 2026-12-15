@@ -15,6 +15,13 @@ export class ContributionsPage {
   // preencher no formato: { project, kind, summary, year?, link? }
   protected readonly contributions: ContributionEntry[] = [
     {
+      project: 'libcpr',
+      kind: 'SDK, C++',
+      summary: 'Biblioteca para simplificar e reduzir o atrito de requisições HTTP em C++ moderno.',
+      year: '2026',
+      link: 'https://github.com/libcpr/cpr'
+    },
+    {
       project: 'CleanArch Enablers',
       kind: 'SDK, Java',
       summary: 'SDK para reduzir atrito de desenvolvimento de aplicações com Clean Architecture.',

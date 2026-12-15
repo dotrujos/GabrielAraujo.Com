@@ -15,8 +15,12 @@ export class HackatonsPage {
   // preencher no formato: { event, year, role?, result?, summary?, stack?, link? }
   protected readonly hackatons: HackatonEntry[] = [
     {
+      event: 'HackInova: IA na Saúde',
+      year: '2026'
+    },
+    {
       event: 'Maratona de Programação Layers 0b11',
-      year: '2025',
+      year: '2026',
       result: '2º lugar',
     }
   ];

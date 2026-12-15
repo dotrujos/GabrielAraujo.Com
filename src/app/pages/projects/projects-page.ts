@@ -12,17 +12,10 @@ import { PageEntry } from '../../models/page-entry';
 export class ProjectsPage {
   protected readonly entries: PageEntry[] = [
     {
-      title: 'Motivie',
-      description: 'Acervo de Estampas.',
-      link: 'https://motivie.com',
+      title: 'Conforma ARC',
+      description: 'Em breve...',
       year: '2026',
-      tags: ['Go', 'Google Cloud']
-    },
-     {
-      title: 'Call for Azure',
-      description: 'Série Hands-on no Youtube para quem não conhece de Microsoft Azure.',
-      year: '2026',
-      tags: ['Azure', '.NET', 'C#', 'Microsoft', 'Youtube']
+      tags: ['Java']
     },
     {
       title: 'Velo',
