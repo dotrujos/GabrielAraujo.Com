@@ -13,6 +13,9 @@ body {
     font-family: 'BricolageGrotesque', sans-serif;
     color: var(--fg);
     background-color: var(--bg);
+    /* trama de bolinhas: grade de 24px, ponto de 1.5px */
+    background-image: radial-gradient(circle, var(--dot) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
     overflow-x: hidden;
 }
 
@@ -74,6 +77,7 @@ a {
     --muted: var(--ink-700);
     --rule: rgba(250, 245, 241, 0.2);
     --hover-tint: rgba(250, 245, 241, 0.05);
+    --dot: rgba(250, 245, 241, 0.14);
     --scrim: rgba(10, 10, 12, 0.92);
 }
 
@@ -85,6 +89,7 @@ a {
     --muted: var(--stone-500);
     --rule: rgba(10, 10, 12, 0.18);
     --hover-tint: rgba(10, 10, 12, 0.05);
+    --dot: rgba(10, 10, 12, 0.16);
     --scrim: rgba(10, 10, 12, 0.6);
 }
 
@@ -111,4 +116,48 @@ a {
 @font-face {
     font-family: 'BricolageGrotesque';
     src: url('/fonts/BricolageGrotesque.ttf') format('truetype');
+}
+
+/* botão quadrado, estilo lâmina impressa: régua grossa, caixa-alta com
+   tracking e sombra dura que some quando o botão "afunda" no hover */
+.styled-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 28px;
+    background-color: var(--bg);
+    color: var(--fg);
+    border: 2px solid var(--fg);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--fg);
+    font-size: var(--label-size);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+
+    &:hover {
+        background-color: var(--fg);
+        color: var(--bg);
+        transform: translate(4px, 4px);
+        box-shadow: 0 0 0 var(--fg);
+    }
+
+    &:active {
+        transform: translate(4px, 4px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .styled-btn {
+        transition: none;
+    }
 }

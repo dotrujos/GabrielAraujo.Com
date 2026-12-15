@@ -2,37 +2,78 @@
     display: inline-flex;
 }
 
-/* pílula circular, mesma linguagem dos botões do site */
+/* interruptor quadrado: ligado = tema escuro. A trilha é uma régua de
+   2px e o cursor é um bloco cheio que desliza de um lado ao outro. */
 button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
     flex: 0 0 auto;
-    width: 38px;
-    height: 38px;
+    width: 68px;
+    height: 36px;
     padding: 0;
     background: none;
     border: 2px solid var(--fg);
-    border-radius: 100px;
-    color: var(--fg);
-    transition: background-color 0.2s, color 0.2s;
+    border-radius: 0;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--hover-tint);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 3px;
+    }
+}
+
+.thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background-color: var(--fg);
+    color: var(--bg);
+    transition: transform 0.2s;
 
     svg {
         display: block;
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
     }
+}
 
-    &:hover {
-        background-color: var(--fg);
-        color: var(--bg);
-    }
+button[aria-checked='true'] .thumb {
+    transform: translateX(32px);
 }
 
 /* alvo de toque de 44px onde o dedo é o ponteiro */
 @media only screen and (max-width: 900px) {
     button {
-        width: 44px;
+        width: 80px;
         height: 44px;
+    }
+
+    .thumb {
+        width: 34px;
+        height: 34px;
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    button[aria-checked='true'] .thumb {
+        transform: translateX(36px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button,
+    .thumb {
+        transition: none;
     }
 }

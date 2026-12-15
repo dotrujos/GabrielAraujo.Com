@@ -3,11 +3,26 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--bg);
+    /* no topo: sem fundo. Ao rolar (ou com o menu aberto) entra o vidro
+       fosco: fundo translúcido + blur, o conteúdo passa por trás */
+    background-color: transparent;
+    transition: background-color 0.2s, backdrop-filter 0.2s, -webkit-backdrop-filter 0.2s;
+}
+
+:host(.filled) {
+    background-color: color-mix(in srgb, var(--bg) 65%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host {
+        transition: none;
+    }
 }
 
 .site-header {
-    border-bottom: 3px solid var(--muted);
+    border-bottom: 3px solid var(--fg);
 }
 
 /* centro óptico, não baseline: o botão de tema é um ícone e não tem
@@ -17,15 +32,16 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: 18px 0 14px;
+    padding: 24px 0 20px;
 }
 
 .brand {
     color: var(--fg);
     text-decoration: none;
     text-transform: uppercase;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
     letter-spacing: var(--brand-tracking);
     white-space: nowrap;
 
@@ -45,7 +61,7 @@
 .nav-desktop {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 8px;
 
     a {
         color: var(--fg);
@@ -53,16 +69,29 @@
         text-transform: uppercase;
         font-size: var(--label-size);
         letter-spacing: var(--label-tracking);
-        padding-bottom: 2px;
-        border-bottom: 2px solid transparent;
-        transition: opacity 0.2s;
+        padding: 8px 12px;
+        border: 2px solid transparent;
+        transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 
         &:hover {
-            opacity: 0.6;
+            border-color: var(--fg);
         }
 
+        /* seção atual: bloco quadrado em negativo */
         &.active {
-            border-bottom-color: var(--fg);
+            background-color: var(--fg);
+            color: var(--bg);
+            border-color: var(--fg);
+
+            .index {
+                color: var(--bg);
+                opacity: 0.7;
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 3px;
         }
     }
 }
@@ -122,7 +151,7 @@
     }
 
     .bar {
-        padding: 16px 0 12px;
+        padding: 18px 0 14px;
     }
 
     /* pilha de réguas duras, uma linha por seção */
@@ -176,7 +205,7 @@
 
 @media only screen and (max-width: 640px) {
     .brand {
-        font-size: 0.9rem;
+        font-size: 1.15rem;
     }
 }
 
