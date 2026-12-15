@@ -9,6 +9,11 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
+html.scroll-locked,
+html.scroll-locked body {
+    overflow: hidden;
+}
+
 body {
     font-family: 'BricolageGrotesque', sans-serif;
     color: var(--fg);

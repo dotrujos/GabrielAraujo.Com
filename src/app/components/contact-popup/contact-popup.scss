@@ -1,7 +1,9 @@
 :host {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   z-index: 1000;
+  overscroll-behavior: contain;
 }
 
 .backdrop {
@@ -20,7 +22,7 @@
   border: 1px solid var(--rule);
   width: 100%;
   max-width: 720px;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   padding: 28px 32px 24px;
 }
