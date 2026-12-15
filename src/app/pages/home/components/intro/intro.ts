@@ -14,12 +14,12 @@ export class Intro {
   private readonly popupStore = inject(PopupStore)
 
   protected readonly stack = [
-    { label: 'Angular', icon: 'devicon-angular-plain' },
-    { label: 'Java', icon: 'devicon-java-plain' },
-    { label: 'C#', icon: 'devicon-csharp-plain' },
-    { label: 'C++', icon: 'devicon-cplusplus-plain' },
-    { label: 'Azure', icon: 'devicon-azure-plain' },
-    { label: 'Google Cloud', icon: 'devicon-googlecloud-plain' },
+    { label: 'Angular', icon: 'angular' },
+    { label: 'Java', icon: 'java' },
+    { label: 'C#', icon: 'csharp' },
+    { label: 'C++', icon: 'cplusplus' },
+    { label: 'Azure', icon: 'azure' },
+    { label: 'Google Cloud', icon: 'googlecloud' },
   ];
 
   protected openContactPopup() {

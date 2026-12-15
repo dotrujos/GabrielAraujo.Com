@@ -1,4 +1,5 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 
@@ -13,13 +14,22 @@ const THEME_COLORS: Record<Theme, string> = {
   providedIn: 'root',
 })
 export class ThemeStore {
-  private readonly darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
+  private readonly document = inject(DOCUMENT)
+  // no prerender não há window: o tema fica a cargo do CSS (prefers-color-scheme)
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID))
+  private readonly darkQuery = this.isBrowser
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : null
   private readonly activeTheme = signal<Theme>(this.resolveInitialTheme())
 
   public readonly theme = this.activeTheme.asReadonly()
   public readonly isDark = computed(() => this.activeTheme() === 'dark')
 
   constructor() {
+    if (!this.darkQuery) {
+      return;
+    }
+
     this.applyTheme(this.activeTheme());
 
     // enquanto o usuário não escolher explicitamente, o site continua
@@ -47,17 +57,21 @@ export class ThemeStore {
   }
 
   private resolveInitialTheme(): Theme {
-    return this.readStoredTheme() ?? (this.darkQuery.matches ? 'dark' : 'light');
+    return this.readStoredTheme() ?? (this.darkQuery?.matches === false ? 'light' : 'dark');
   }
 
   private applyTheme(theme: Theme) {
-    document.documentElement.dataset['theme'] = theme;
-    document
+    this.document.documentElement.dataset['theme'] = theme;
+    this.document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', THEME_COLORS[theme]);
   }
 
   private readStoredTheme(): Theme | null {
+    if (!this.isBrowser) {
+      return null;
+    }
+
     // localStorage lança em modo privado / cookies bloqueados
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
@@ -68,6 +82,10 @@ export class ThemeStore {
   }
 
   private writeStoredTheme(theme: Theme) {
+    if (!this.isBrowser) {
+      return;
+    }
+
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {

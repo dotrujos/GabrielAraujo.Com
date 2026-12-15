@@ -20,7 +20,7 @@
     <ul class="stack-list">
         @for (tech of stack; track tech.label) {
         <li>
-            <i [class]="tech.icon" aria-hidden="true"></i>
+            <span class="tech-icon" [style.--icon]="'url(/icons/tech/' + tech.icon + '.svg)'" aria-hidden="true"></span>
             <span>{{ tech.label }}</span>
         </li>
         }

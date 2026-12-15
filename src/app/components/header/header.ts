@@ -1,4 +1,5 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { SerifFont } from '../../directives/serif-font';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
@@ -13,6 +14,8 @@ import { ThemeToggle } from '../theme-toggle/theme-toggle';
   },
 })
 export class Header {
+  private readonly document = inject(DOCUMENT)
+
   protected readonly isMenuOpen = signal<boolean>(false)
   // false só quando a página está no topo; aí o header fica sem fundo
   protected readonly scrolled = signal<boolean>(false)
@@ -23,7 +26,7 @@ export class Header {
 
   @HostListener('window:scroll')
   protected onScroll() {
-    this.scrolled.set(window.scrollY > 0);
+    this.scrolled.set((this.document.defaultView?.scrollY ?? 0) > 0);
   }
 
   protected toggleMenu() {

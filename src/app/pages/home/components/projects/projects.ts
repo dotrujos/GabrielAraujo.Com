@@ -12,6 +12,6 @@ export class Projects {
   protected readonly projects: ProjectItem[] = [
     { title: 'PROJETOS', link: '/projects' },
     { title: 'CONTRIBUIÇÕES', link: '/contributions' },
-    { title: 'HACKATONS', link: '/hackaton' },
+    { title: 'HACKATONS', link: '/hackathons' },
   ];
 }

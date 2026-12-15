@@ -7,35 +7,61 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description"
-    content="Gabriel Araújo — desenvolvedor full stack. Engenharia de software unindo tecnologia avançada, identidade e resiliência.">
   <meta name="author" content="Gabriel Araújo Lima">
   <!-- a primeira é sincronizada pelo ThemeStore quando o usuário escolhe o tema -->
   <meta name="theme-color" content="#0A0A0C">
-  <link rel="canonical" href="https://gabrielaraujo.com/">
+
+  <!-- description, canonical, og:title/description/url e twitter:title/description são
+       gerados por rota (SeoService) e já saem no HTML prerenderizado -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gabriel Araújo">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Gabriel Araújo — Full Stack Developer">
-  <meta property="og:description"
-    content="Engenharia de software unindo tecnologia avançada, identidade e resiliência.">
-  <meta property="og:url" content="https://gabrielaraujo.com/">
-  <meta property="og:image" content="https://gabrielaraujo.com/images/me.jpeg">
-  <meta property="og:image:width" content="1066">
-  <meta property="og:image:height" content="1066">
-  <meta property="og:image:alt" content="Retrato de Gabriel Araújo">
+  <meta property="og:image" content="https://gabrielaraujo.com/images/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gabriel Araújo — Full Stack Developer">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gabriel Araújo — Full Stack Developer">
-  <meta name="twitter:description"
-    content="Engenharia de software unindo tecnologia avançada, identidade e resiliência.">
-  <meta name="twitter:image" content="https://gabrielaraujo.com/images/me.jpeg">
+  <meta name="twitter:image" content="https://gabrielaraujo.com/images/og.png">
+  <meta name="twitter:image:alt" content="Gabriel Araújo — Full Stack Developer">
 
+  <!-- Dados estruturados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://gabrielaraujo.com/#website",
+        "url": "https://gabrielaraujo.com/",
+        "name": "Gabriel Araújo",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://gabrielaraujo.com/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://gabrielaraujo.com/#person",
+        "name": "Gabriel Araújo",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://gabrielaraujo.com/",
+        "image": "https://gabrielaraujo.com/images/me.jpeg",
+        "description": "Desenvolvedor full stack. Engenharia de software unindo tecnologia avançada, identidade e resiliência.",
+        "knowsAbout": ["Java", "C#", "TypeScript", "Angular", "Azure", "Google Cloud"],
+        "sameAs": [
+          "https://www.linkedin.com/in/gar%C3%BAjo",
+          "https://github.com/dotrujos"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="/fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 </head>
 
 <body>

@@ -1,4 +1,10 @@
+# a página 404 prerenderizada responde a qualquer caminho sem arquivo correspondente
+[[redirects]]
+from = "/hackaton"
+to = "/hackathons"
+status = 301
+
 [[redirects]]
 from = "/*"
-to = "/index.html"
-status = 200
+to = "/not-found/index.html"
+status = 404

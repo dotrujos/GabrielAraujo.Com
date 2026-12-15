@@ -115,7 +115,9 @@ a {
 
 @font-face {
     font-family: 'BricolageGrotesque';
-    src: url('/fonts/BricolageGrotesque.ttf') format('truetype');
+    src: url('/fonts/BricolageGrotesque.woff2') format('woff2'),
+        url('/fonts/BricolageGrotesque.ttf') format('truetype');
+    font-display: swap;
 }
 
 /* botão quadrado, estilo lâmina impressa: régua grossa, caixa-alta com

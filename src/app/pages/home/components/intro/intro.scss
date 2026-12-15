@@ -80,8 +80,14 @@
         gap: 10px;
     }
 
-    i {
-        font-size: clamp(30px, 4vw, 46px);
+    // SVG local usado como máscara: o ícone herda a cor do tema (--fg), como a fonte fazia
+    .tech-icon {
+        display: block;
+        width: clamp(30px, 4vw, 46px);
+        height: clamp(30px, 4vw, 46px);
+        background-color: var(--fg);
+        mask: var(--icon) center / contain no-repeat;
+        -webkit-mask: var(--icon) center / contain no-repeat;
     }
 
     span {
