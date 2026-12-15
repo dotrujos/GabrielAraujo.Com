@@ -1,31 +1,69 @@
 :host {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    width: 100%;
+    display: block;
+}
 
-    img {
-        width: 22vw;
-        flex: 1;
-        min-width: 0;
-        object-fit: cover;
+.who {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) 1fr;
+    gap: 40px;
+    align-items: stretch;
+
+    .portrait {
+        position: relative;
+        align-self: start;
+        margin: 0;
+    }
+
+    .photo {
+        display: block;
+        width: 100%;
+        height: auto;
         aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+}
+
+/* posição do sticker na foto; a aparência vem de .sticker (styles.scss) */
+.sticker {
+    right: -2.25rem;
+    bottom: -2.25rem;
+    width: 7.5rem;
+}
+
+.who-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+
+    /* menor que o .lead global: o texto precisa caber na altura da foto
+       quadrada, com o botão alinhado à base dela */
+    .lead {
+        font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .who {
+        grid-template-columns: 1fr;
+        gap: 28px;
+
+        .portrait {
+            width: min(62%, 16rem);
+        }
     }
 }
 
 @media only screen and (max-width: 640px) {
-    :host {
-        justify-content: flex-start;
+    .sticker {
+        right: -0.75rem;
+        bottom: -1.25rem;
+        width: 6rem;
+    }
 
-        /* retrato único, ancorado à esquerda */
-        img {
-            display: none;
-        }
-
-        img:nth-child(2) {
-            display: block;
-            width: 62%;
-            flex: 0 0 auto;
-        }
+    .who-copy a {
+        width: 100%;
+        text-align: center;
     }
 }

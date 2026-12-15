@@ -1,26 +1,3 @@
-/* cada bloco abre com a etiqueta à esquerda e o conteúdo à direita,
-   separados por régua — leitura de colunas de jornal */
-.block {
-    display: grid;
-    grid-template-columns: 10rem 1fr;
-    gap: 32px;
-    padding: 36px 0;
-    border-top: 3px solid var(--fg);
-}
-
-.block + .block {
-    border-top-width: 1px;
-    border-top-color: var(--rule);
-}
-
-.block-title {
-    font-size: var(--label-size);
-    letter-spacing: var(--label-tracking);
-    text-transform: uppercase;
-    color: var(--subtle);
-    font-weight: 400;
-}
-
 .prose {
     max-width: 60ch;
 
@@ -137,21 +114,13 @@
     justify-content: space-between;
     gap: 20px;
     padding: 36px 0 0;
-    border-top: 3px solid var(--fg);
+    border-top: 1px solid var(--rule);
 
     p {
         font-size: 1.3rem;
         letter-spacing: -0.01em;
     }
 
-    button {
-        transition: background-color 0.2s, color 0.2s;
-
-        &:hover {
-            background-color: var(--fg) !important;
-            color: var(--bg);
-        }
-    }
 }
 
 .block-enter {
@@ -171,13 +140,6 @@
 }
 
 @media only screen and (max-width: 640px) {
-    /* etiqueta sobe para cima do conteúdo */
-    .block {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 28px 0;
-    }
-
     .prose p:first-child {
         font-size: 1.05rem;
     }

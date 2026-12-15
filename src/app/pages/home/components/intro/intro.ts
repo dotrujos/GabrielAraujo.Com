@@ -12,7 +12,16 @@ import { PopupStore } from '../../../../store/popup-store';
 })
 export class Intro {
   private readonly popupStore = inject(PopupStore)
-  
+
+  protected readonly stack = [
+    { label: 'Angular', icon: 'devicon-angular-plain' },
+    { label: 'Java', icon: 'devicon-java-plain' },
+    { label: 'C#', icon: 'devicon-csharp-plain' },
+    { label: 'C++', icon: 'devicon-cplusplus-plain' },
+    { label: 'Azure', icon: 'devicon-azure-plain' },
+    { label: 'Google Cloud', icon: 'devicon-googlecloud-plain' },
+  ];
+
   protected openContactPopup() {
     this.popupStore.openContactPopup();
   }

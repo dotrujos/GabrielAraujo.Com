@@ -1,116 +1,140 @@
-/* olho editorial: mesma etiqueta do header, em qualquer tela */
-:host > p:first-child {
-    font-size: var(--label-size);
-    letter-spacing: var(--label-tracking);
-    text-transform: uppercase;
-    color: var(--subtle);
+:host {
+    display: block;
 }
 
-.intro-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 70px;
-    h1 {
-        font-size: 8vw;
-        line-height: 0.9;
-        letter-spacing: -0.02em;
-        /* break-word e não anywhere: anywhere entra no cálculo de
-           min-content e encolhe o h1 dentro do flex, partindo "DEVELOPER" */
-        overflow-wrap: break-word;
+.hero {
+    position: relative;
+    padding-bottom: 48px;
+
+    /* canto direito da manchete, onde sobra espaço ao lado de "DEVELOPER" */
+    .sticker {
+        top: 2.5rem;
+        right: 0;
+        width: clamp(6rem, 11vw, 10rem);
     }
-    .intro-summary  {
+
+    /* mesma etiqueta do page-shell: (índice — seção) */
+    .eyebrow {
+        font-size: var(--label-size);
+        letter-spacing: var(--label-tracking);
+        text-transform: uppercase;
+        color: var(--subtle);
+        padding-bottom: 24px;
+    }
+
+    /* manchete: duas linhas, ocupa a largura toda */
+    h1 {
         display: flex;
         flex-direction: column;
-        justify-content: end;
-        gap: 15px;
-        height: -webkit-fill-available;
-        button {
-            width: fit-content;
-        }
-    }
+        font-size: 11vw;
+        line-height: 0.86;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        /* break-word e não anywhere: anywhere entra no cálculo de
+           min-content e encolhe o h1, partindo "DEVELOPER" */
+        overflow-wrap: break-word;
 
-    .intro-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-
-        /* a caixa e a tipografia da pílula vêm da diretiva styledButton */
-        button,
-        a {
-            width: fit-content;
-            transition: background-color 0.2s, color 0.2s;
-
-            &:hover {
-                background-color: var(--fg) !important;
-                color: var(--bg);
-            }
+        i {
+            text-transform: lowercase;
         }
     }
 }
-.intro-icons {
+
+.hero-foot {
     display: flex;
-    gap: 10px;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 28px 40px;
+    padding-top: 40px;
+
+    .deck {
+        max-width: 34ch;
+        font-size: 1.15rem;
+        color: var(--subtle);
+    }
+}
+
+.intro-actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 16px;
+
+    button,
+    a {
+        width: fit-content;
+    }
+}
+
+.stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 40px;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
     i {
-        font-size: clamp(24px, 5vw, 50px);;
+        font-size: clamp(30px, 4vw, 46px);
+    }
+
+    span {
+        font-size: var(--label-size);
+        letter-spacing: var(--label-tracking);
+        text-transform: uppercase;
+        color: var(--subtle);
     }
 }
 
 @media only screen and (max-width: 1024px) {
-  .intro-container {
-    flex-direction: column;
-    align-items: baseline;
-    gap: 20px;
-
-    h1 {
-      font-size: 13vw;
+    .hero h1 {
+        font-size: 13vw;
     }
-
-    .intro-summary {
-      height: auto;
-    }
-  }
 }
 
 @media only screen and (max-width: 640px) {
-  .intro-container {
-    gap: 24px;
+    .hero {
+        padding-bottom: 32px;
 
-    h1 {
-      font-size: 14vw;
+        .sticker {
+            top: -0.25rem;
+            width: 5rem;
+        }
+
+        h1 {
+            font-size: 15vw;
+        }
     }
 
-    .intro-summary {
-      width: 100%;
-      gap: 20px;
+    .hero-foot {
+        padding-top: 28px;
+        gap: 24px;
 
-      p {
-        font-size: 0.95rem;
-      }
+        .deck {
+            font-size: 1rem;
+        }
     }
 
-    /* empilha os dois CTAs em largura cheia, alvos de toque limpos */
+    /* empilha os CTAs em largura cheia, alvos de toque limpos */
     .intro-actions {
-      flex-direction: column;
-      align-items: stretch;
-      width: 100%;
-
-      button,
-      a {
+        flex-direction: column;
+        align-items: stretch;
         width: 100%;
-        text-align: center;
-      }
-    }
-  }
 
-  .intro-icons {
-    flex-wrap: wrap;
-    gap: 16px 18px;
-
-    i {
-      font-size: 30px;
+        button,
+        a {
+            width: 100%;
+            text-align: center;
+        }
     }
-  }
+
+    .stack-list {
+        gap: 24px 28px;
+    }
 }

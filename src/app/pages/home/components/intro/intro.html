@@ -1,25 +1,29 @@
-<p>(OLÁ, EU SOU O GABRIEL ARAÚJO)</p>
-<br /><br />
-<div class="intro-container">
+<div class="hero">
+    <img class="sticker" src="/images/msa-badge.png"
+        alt="Selo Microsoft Student Ambassador, nível Associate" width="480" height="480" />
+    <p class="eyebrow">(01 — Início)</p>
     <h1>
-        <span>FULL <span serifFont><i>stack</i></span></span>
-        <br /> 
-        <span>DEVELOPER</span>
+        <span class="line">FULL <span serifFont><i>stack</i></span></span>
+        <span class="line">DEVELOPER</span>
     </h1>
-    <div class="intro-summary">
-        <p>Engenharia de software: unindo tecnologia avançada, identidade e resiliência.</p>
+    <div class="hero-foot">
+        <p class="deck">Engenharia de software: unindo tecnologia avançada, identidade e resiliência.</p>
         <div class="intro-actions">
             <button styledButton (click)="openContactPopup()">Vamos conversar</button>
-            <a styledButton routerLink="/about">Sobre mim</a>
+            <a styledButton routerLink="/projects">Ver projetos</a>
         </div>
     </div>
 </div>
-<br/><br/>
-<div class="intro-icons">
-	<i class="devicon-angular-plain"></i>
-    <i class="devicon-csharp-plain"></i>
-    <i class="devicon-java-plain"></i>
-	<i class="devicon-go-original-wordmark"></i>
-	<i class="devicon-azure-plain"></i>
-	<i class="devicon-googlecloud-plain"></i>
-</div>
+
+<section class="block">
+    <h2 class="block-title">Stack</h2>
+    <ul class="stack-list">
+        @for (tech of stack; track tech.label) {
+        <li>
+            <i [class]="tech.icon" aria-hidden="true"></i>
+            <span>{{ tech.label }}</span>
+        </li>
+        }
+    </ul>
+</section>
+

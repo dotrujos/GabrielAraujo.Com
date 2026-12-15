@@ -1,9 +1,7 @@
-<div class="projects-summary">
-    <p>Onde a técnica encontra a arte, Gabriel ergue aplicações de alta performance, transformando conceitos avançados em soluções que perduram e fortalecem marcas.</p>
-    <button styledButton (click)="openContactPopup()">Vamos conversar</button>
-</div>
-<div class="projects">
-    <app-project-list [items]="this.projects"></app-project-list>
-    <br/>
-    <img src="/images/space.png" />
-</div>
+<section class="block">
+    <h2 class="block-title">Trabalho</h2>
+    <div class="work">
+        <p class="lead">Onde a técnica encontra a arte, Gabriel ergue aplicações confiáveis, transformando conceitos avançados em soluções duradouras que fortalecem marcas.</p>
+        <app-project-list [items]="this.projects"></app-project-list>
+    </div>
+</section>

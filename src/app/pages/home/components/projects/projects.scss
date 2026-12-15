@@ -1,45 +1,9 @@
 :host {
+    display: block;
+}
+
+.work {
     display: flex;
-    gap: 50px;
-
-    .projects-summary {
-        display: flex;
-        justify-content: space-between;
-        flex-direction: column;
-        button {
-            width: fit-content;
-        }
-    }
-    .projects {
-        width: 100%;
-        img  {
-            width: 100%;
-        }
-    }
-}
-
-@media only screen and (max-width: 1024px) {
-  :host {
     flex-direction: column;
-    .projects-summary > button {
-        margin-top: 20px;
-    }
-  }
-}
-
-@media only screen and (max-width: 640px) {
-  :host {
-    gap: 32px;
-
-    .projects-summary {
-      p {
-        font-size: 0.95rem;
-      }
-
-      /* no mobile o CTA do hero basta; evita dois "Vamos conversar" */
-      > button {
-        display: none;
-      }
-    }
-  }
+    gap: 40px;
 }

@@ -22,7 +22,7 @@
 }
 
 .site-header {
-    border-bottom: 3px solid var(--fg);
+    border-bottom: 1px solid var(--rule);
 }
 
 /* centro óptico, não baseline: o botão de tema é um ícone e não tem
@@ -158,7 +158,7 @@
     .nav-mobile {
         display: flex;
         flex-direction: column;
-        border-top: 2px solid var(--muted);
+        border-top: 1px solid var(--rule);
 
         a {
             color: var(--fg);

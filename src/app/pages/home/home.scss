@@ -1,8 +1,46 @@
+/* a home é uma sequência de blocos separados por régua, como as outras
+   páginas; o respiro vem do padding de cada bloco */
 :host {
+    display: block;
+    padding: 40px 0 60px;
+}
+
+app-intro,
+app-projects,
+app-photos {
+    display: block;
+}
+
+/* fecho em tipografia gigante: a última palavra da página */
+.closing {
     display: flex;
     flex-direction: column;
-    gap: clamp(48px, 9vw, 80px);
-    padding: 20px 0;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 48px 0 0;
+    border-top: 1px solid var(--rule);
+
+    .closing-title {
+        font-size: clamp(2.4rem, 8vw, 7rem);
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        /* mesmo peso da manchete do hero: um <p> sairia em 400 */
+        font-weight: 700;
+        /* break-word e não anywhere: ver h1 do intro */
+        overflow-wrap: break-word;
+
+        /* serifada com fallback explícito: só 'Georgia' cai na fonte
+           padrão do sistema quando ela não existe */
+        [serifFont] {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 400;
+        }
+
+        i {
+            text-transform: lowercase;
+        }
+    }
 }
 
 /* as seções entram em cascata, na ordem de leitura */
@@ -10,16 +48,20 @@
     animation: section-rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
-app-photos.section-enter {
+app-intro.section-enter {
     animation-delay: 0.05s;
 }
 
-app-intro.section-enter {
+app-projects.section-enter {
     animation-delay: 0.15s;
 }
 
-app-projects.section-enter {
+app-photos.section-enter {
     animation-delay: 0.25s;
+}
+
+.closing.section-enter {
+    animation-delay: 0.35s;
 }
 
 @keyframes section-rise {
@@ -30,6 +72,21 @@ app-projects.section-enter {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media only screen and (max-width: 640px) {
+    :host {
+        padding: 28px 0 40px;
+    }
+
+    .closing {
+        padding-top: 32px;
+        gap: 24px;
+
+        button {
+            width: 100%;
+        }
     }
 }
 

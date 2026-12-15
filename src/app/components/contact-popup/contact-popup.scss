@@ -17,7 +17,7 @@
 /* lâmina impressa: sem raio, sem sombra, só régua grossa */
 .sheet {
   background-color: var(--bg);
-  border: 3px solid var(--fg);
+  border: 1px solid var(--rule);
   width: 100%;
   max-width: 720px;
   max-height: 90vh;
@@ -68,7 +68,7 @@
 
 .channels {
   list-style: none;
-  border-top: 3px solid var(--fg);
+  border-top: 1px solid var(--rule);
 
   li + li a {
     border-top: 1px solid var(--rule);

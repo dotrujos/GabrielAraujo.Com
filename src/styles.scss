@@ -161,3 +161,61 @@ a {
         transition: none;
     }
 }
+
+/* bloco editorial: etiqueta à esquerda, conteúdo à direita, separados por
+   régua — leitura de colunas de jornal. Usado no Sobre e na home. */
+.block {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid var(--rule);
+}
+
+.block-title {
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--subtle);
+    font-weight: 400;
+}
+
+/* abertura de seção em corpo grande */
+.lead {
+    max-width: 40ch;
+    font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+@media only screen and (max-width: 640px) {
+    /* etiqueta sobe para cima do conteúdo */
+    .block {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 28px 0;
+    }
+}
+
+/* sticker: levemente torto, com a borda branca de adesivo recortado
+   (sombras de 3px em volta) e sombra suave. Cada uso define a posição. */
+.sticker {
+    position: absolute;
+    height: auto;
+    transform: rotate(-10deg);
+    filter:
+        drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+        drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+        drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: rotate(-4deg) scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticker {
+        transition: none;
+    }
+}

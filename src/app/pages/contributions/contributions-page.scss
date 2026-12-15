@@ -10,7 +10,7 @@
     grid-template-columns: var(--ledger-columns);
     gap: 24px;
     padding-bottom: 12px;
-    border-bottom: 3px solid var(--fg);
+    border-bottom: 1px solid var(--rule);
 
     span {
         font-size: var(--label-size);
@@ -96,7 +96,7 @@
     }
 
     .ledger-body {
-        border-top: 3px solid var(--fg);
+        border-top: 1px solid var(--rule);
     }
 
     .row {
